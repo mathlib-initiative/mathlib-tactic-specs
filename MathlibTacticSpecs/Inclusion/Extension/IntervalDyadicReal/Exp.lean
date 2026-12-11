@@ -233,8 +233,8 @@ theorem exp_isOptimalUpToPrec : IsOptimalUpToPrec exp Real.exp := by
       rw [Dyadic.toReal_zero] at hc
       have hc0 : 0 < c := hc.trans_le (sub_le_self c (by positivity))
       obtain ⟨x, hxc, hx⟩ := ((Real.tendsto_exp_atBot.eventually_lt_const hc0).and
-        (Filter.eventually_le_atBot x₀)).exists
-      exact ⟨_, ⟨x, ⟨bot_le, (WithTop.coe_le_coe.mpr hx).trans hx₀.2⟩, rfl⟩, hxc⟩
+        (eventually_mem_atBot hx₀ rfl)).exists
+      exact ⟨_, ⟨x, hx, rfl⟩, hxc⟩
     | coe l =>
       obtain ⟨_, rfl, hlc⟩ := (hpoint l).lb hc
       exact ⟨_, ⟨l.toReal, toReal_lb_mem hx₀ rfl, rfl⟩, hlc⟩
@@ -242,8 +242,8 @@ theorem exp_isOptimalUpToPrec : IsOptimalUpToPrec exp Real.exp := by
     | top =>
       -- The interval is unbounded above, and so is `exp` on it.
       obtain ⟨x, hcx, hx⟩ := ((Real.tendsto_exp_atTop.eventually_gt_atTop c).and
-        (Filter.eventually_ge_atTop x₀)).exists
-      exact ⟨_, ⟨x, ⟨hx₀.1.trans (WithBot.coe_le_coe.mpr hx), le_top⟩, rfl⟩, hcx⟩
+        (eventually_mem_atTop hx₀ rfl)).exists
+      exact ⟨_, ⟨x, hx, rfl⟩, hcx⟩
     | coe u =>
       obtain ⟨_, rfl, hcu⟩ := (hpoint u).ub hc
       exact ⟨_, ⟨u.toReal, toReal_ub_mem hx₀ rfl, rfl⟩, hcu⟩

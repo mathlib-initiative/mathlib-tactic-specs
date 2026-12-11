@@ -8,6 +8,7 @@ import MathlibTacticSpecs.Inclusion.Spec
 
 namespace Inclusion.IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
+open Filter
 
 theorem cast_lt_toReal_toDyadic_add (x : ℚ) (prec : ℕ) :
     (x : ℝ) < (x.toDyadic prec).toReal + (2 ^ prec : ℝ)⁻¹ := by
@@ -35,6 +36,16 @@ theorem toReal_lb_mem {I : Interval Dyadic} {x : ℝ} (hx : x ∈ I) {l : Dyadic
 theorem toReal_ub_mem {I : Interval Dyadic} {x : ℝ} (hx : x ∈ I) {u : Dyadic} (hu : I.ub = u) :
     u.toReal ∈ I := by
   grind [WithTop.coe_inj]
+
+theorem eventually_mem_atTop {I : Interval Dyadic} {x : ℝ} (hx : x ∈ I) (h : I.ub = ⊤) :
+    ∀ᶠ t : ℝ in atTop, t ∈ I :=
+  (eventually_ge_atTop x).mono fun t ht ↦
+    ⟨hx.1.trans (WithBot.coe_le_coe.mpr ht), by simp [Interval.map, h]⟩
+
+theorem eventually_mem_atBot {I : Interval Dyadic} {x : ℝ} (hx : x ∈ I) (h : I.lb = ⊥) :
+    ∀ᶠ t : ℝ in atBot, t ∈ I :=
+  (eventually_le_atBot x).mono fun t ht ↦
+    ⟨by simp [Interval.map, h], (WithTop.coe_le_coe.mpr ht).trans hx.2⟩
 
 /-- Every point of `roundOut J prec` is less than `2 ^ (-prec)` away from a point of `J`. -/
 theorem exists_abs_sub_lt_of_mem_roundOut {J : Interval Dyadic} {w z : ℝ} (hw : w ∈ J) {prec : ℕ}
@@ -134,17 +145,16 @@ theorem isOptimalUpToPrec_const {c : ℕ → Interval Dyadic} {y : ℝ}
   rw [hI.image_const]
   exact h prec
 
+@[simp]
 theorem toSet_singleton (x : Dyadic) :
-    (ToSet.toSet (Interval.singleton x) : Set ℝ) = {x.toReal} := by
-  ext t
-  exact (mem_mk_coe t x x).trans (by rw [and_comm, ← le_antisymm_iff, Set.mem_singleton_iff])
+    (ToSet.toSet (Interval.singleton x) : Set ℝ) = {x.toReal} :=
+  (Set.ext fun t ↦ mem_mk_coe t x x).trans (Set.Icc_self _)
 
 /-- An operation that is optimal on intervals is optimal at a point. -/
 theorem IsOptimalUpToPrecOn.isOptimalUpTo_singleton {op : Interval Dyadic → ℕ → Interval Dyadic}
     {f : ℝ → ℝ} {D : Set ℝ} (h : IsOptimalUpToPrecOn op f D) {x : Dyadic} (hx : x.toReal ∈ D)
     (prec : ℕ) :
     ((op (.singleton x) prec).map Dyadic.toReal).IsOptimalUpTo {f x.toReal} (2 ^ prec)⁻¹ := by
-  simpa [toSet_singleton] using
-    h (.singleton x) prec (by simp [toSet_singleton]) (by simpa [toSet_singleton] using hx)
+  simpa using h (.singleton x) prec (by simp) (by simpa using hx)
 
 end Inclusion.IntervalDyadicReal
