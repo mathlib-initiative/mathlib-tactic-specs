@@ -1,6 +1,13 @@
 import MathlibTacticSpecs.Check
+import MathlibTacticSpecs.Inclusion.Extension.Interval.Basic
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Basic
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Cos
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Division
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Dyadic
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Exp
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Log
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Pi
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Rational
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Sqrt
 import MathlibTacticSpecs.Inclusion.Proof
 import MathlibTacticSpecs.Inclusion.Spec

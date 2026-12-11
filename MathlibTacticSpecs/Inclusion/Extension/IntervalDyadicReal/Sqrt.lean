@@ -23,7 +23,7 @@ theorem upperSqrt_le_lowerSqrt_add (d : Dyadic) (prec : ℕ) :
       (Nat.le_sqrt'.mpr (Nat.lt_succ_iff.mp ((not_le.mp h).trans_le hn)))
 
 /-- `sqrt` is optimal up to `2 ^ (-prec)` on every nonempty interval. -/
-theorem sqrt_isOptimalUpToPrecOn : IsOptimalUpToPrecOn sqrt Real.sqrt Set.univ := by
+theorem sqrt_isOptimalUpToPrec : IsOptimalUpToPrec sqrt Real.sqrt := by
   rintro ⟨il, iu⟩ prec ⟨x₀, hx₀⟩ -
   refine ⟨fun c hc ↦ ?_, fun c hc ↦ ?_⟩
   · cases il with
