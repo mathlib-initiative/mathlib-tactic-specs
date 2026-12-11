@@ -1,0 +1,21 @@
+name = "mathlib-tactic-specs"
+defaultTargets = ["MathlibTacticSpecs"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # Mathlib's copyright header
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "MathlibTacticSpecs"
+# Every file is built, including one that the root module does not import yet.
+globs = ["MathlibTacticSpecs.*"]
+# The proofs unfold Mathlib definitions whose bodies a `module` file does not see.
+allowNonModules = true

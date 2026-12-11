@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # `lean-toolchain` is not tracked. The toolchain is the one of the pinned Mathlib commit.
+      - name: Write lean-toolchain
+        run: |
+          rev=$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)
+          curl -sSfL "https://raw.githubusercontent.com/leanprover-community/mathlib4/$rev/lean-toolchain" -o lean-toolchain
+      # The axiom audit reads the root module, which must therefore import every file.
+      - name: Check that the root module imports every file
+        run: |
+          diff <(find MathlibTacticSpecs -name '*.lean' | sed 's/\.lean$//; s|/|.|g; s/^/import /' | sort) \
+            <(sort MathlibTacticSpecs.lean)
+      - uses: leanprover/lean-action@v1
+        with:
+          # A `sorry` is only a warning, so warnings fail the build.
+          build-args: "--wfail"
+          axiom-audit: true

@@ -1,0 +1,3 @@
+/.lake
+# Linked to the Mathlib checkout's file by scripts/use_local_mathlib.py. CI writes its own.
+/lean-toolchain
