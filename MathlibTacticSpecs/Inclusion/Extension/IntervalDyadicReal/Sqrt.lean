@@ -23,7 +23,7 @@ theorem upperSqrt_le_lowerSqrt_add (d : Dyadic) (prec : ℕ) :
       (Nat.le_sqrt'.mpr (Nat.lt_succ_iff.mp ((not_le.mp h).trans_le hn)))
 
 /-- `sqrt` is optimal up to `2 ^ (-prec)` on every nonempty interval. -/
-theorem sqrt_isOptimalUpToPrecOn : IsOptimalUpToPrecOn sqrt Real.sqrt Set.univ := by
+theorem sqrt_isOptimalUpToPrec : IsOptimalUpToPrec sqrt Real.sqrt := by
   rintro ⟨il, iu⟩ prec ⟨x₀, hx₀⟩ -
   refine ⟨fun c hc ↦ ?_, fun c hc ↦ ?_⟩
   · cases il with
@@ -43,8 +43,8 @@ theorem sqrt_isOptimalUpToPrecOn : IsOptimalUpToPrecOn sqrt Real.sqrt Set.univ :
     | top =>
       -- The interval is unbounded above, and so is the square root on it.
       obtain ⟨x, hcx, hx⟩ := ((Real.tendsto_sqrt_atTop.eventually_gt_atTop c).and
-        (Filter.eventually_ge_atTop x₀)).exists
-      exact ⟨_, ⟨x, ⟨hx₀.1.trans (WithBot.coe_le_coe.mpr hx), le_top⟩, rfl⟩, hcx⟩
+        (eventually_mem_atTop hx₀ rfl)).exists
+      exact ⟨_, ⟨x, hx, rfl⟩, hcx⟩
     | coe b =>
       have hc : c + (2 ^ prec)⁻¹ < (upperSqrt b prec).toReal := WithTop.coe_lt_coe.mp hc
       have hb : (upperSqrt b prec).toReal ≤ √b.toReal + (2 ^ prec)⁻¹ :=
