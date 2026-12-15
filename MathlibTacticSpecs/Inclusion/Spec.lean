@@ -3,6 +3,7 @@ import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Exp
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Log
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sin
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
 
 /-!
@@ -63,6 +64,7 @@ structure Spec : Prop where
   log : IsOptimalUpToPrec log Real.log
   exp : IsOptimalUpToPrec exp Real.exp
   cos : IsOptimalUpToPrec cos Real.cos
+  sin : IsOptimalUpToPrec sin Real.sin
   piDivTwo : IsOptimalUpToPrec (fun _ ↦ piDivTwo) (fun _ ↦ Real.pi / 2)
   pi : IsOptimalUpToPrec (fun _ ↦ pi) (fun _ ↦ Real.pi)
   rat (x : ℚ) : IsOptimalUpToPrec (fun _ ↦ rat x) (fun _ ↦ x)
