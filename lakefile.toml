@@ -19,3 +19,9 @@ name = "MathlibTacticSpecs"
 globs = ["MathlibTacticSpecs.*"]
 # The proofs unfold Mathlib definitions whose bodies a `module` file does not see.
 allowNonModules = true
+
+# CI runs it with `lake lean`. Outside a library, Lake would warn that it is not a `module` file.
+[[lean_lib]]
+name = "SpecCoverage"
+srcDir = "scripts"
+allowNonModules = true

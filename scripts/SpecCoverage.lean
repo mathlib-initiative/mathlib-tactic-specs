@@ -6,8 +6,8 @@ import MathlibTacticSpecs.Inclusion.Spec
 
 Warns about each extension of the `interval_dyadic_real` family that takes `prec` and that no
 field of `Inclusion.IntervalDyadicReal.Spec` covers. It imports all of Mathlib, so that it sees
-extensions added in new files. CI runs it with `lake lean`, outside the library, whose build fails
-on any warning.
+extensions added in new files. CI runs it with `lake lean`, outside the main library, whose build
+fails on any warning.
 
 An extension registered by `@[inclusion_op]` from a theorem `f x ∈ op I prec` is covered when the
 statement of some field mentions both `f` and `op`. An extension written as meta code
