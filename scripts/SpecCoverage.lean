@@ -16,18 +16,22 @@ statement of some field mentions both `f` and `op`. An extension written as meta
 
 open Lean Meta Inclusion
 
-set_option linter.hashCommand false in
 #eval show MetaM Unit from do
   let env ← getEnv
   let fields ← forallTelescope (← getConstInfo ``IntervalDyadicReal.Spec.mk).type fun xs _ ↦
     xs.mapM fun x ↦ return (← inferType x).getUsedConstantsAsSet
   let family ← getInclusionFamily `interval_dyadic_real
+  let mut checked : Nat := 0
+  let mut missing : Nat := 0
   for ext in (family.inclusionExt.getState env).tree.values do
     let some (.thmInfo thm) := env.find? ext.userName | continue
     unless thm.type.getForallBinderNames.contains `prec do continue
     let some (e, s, _) := toSetMem? thm.type.getForallBody | continue
     let f := e.getAppFn.constName
     let op := s.getAppFn.constName
+    checked := checked + 1
     unless fields.any fun cs ↦ cs.contains f && cs.contains op do
+      missing := missing + 1
       logWarning m!"`{ext.userName}` encloses `{f}` by `{op}`, and no field of `Spec` states \
         its precision"
+  logInfo m!"Checked the {checked} extensions that take `prec`, and found {missing} without a spec."
