@@ -8,6 +8,7 @@ import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Exp
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Log
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Pi
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Rational
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Sin
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Sqrt
 import MathlibTacticSpecs.Inclusion.Proof
 import MathlibTacticSpecs.Inclusion.Spec

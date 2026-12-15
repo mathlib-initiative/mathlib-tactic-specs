@@ -3,6 +3,7 @@ import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Division
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Exp
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Log
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Pi
+import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Sin
 import MathlibTacticSpecs.Inclusion.Extension.IntervalDyadicReal.Sqrt
 
 /-!
@@ -18,6 +19,7 @@ theorem spec : Spec where
   log := log_isOptimalUpToPrec
   exp := exp_isOptimalUpToPrec
   cos := cos_isOptimalUpToPrec
+  sin := sin_isOptimalUpToPrec
   piDivTwo := isOptimalUpToPrec_const piDivTwo_isOptimalUpTo
   pi := isOptimalUpToPrec_const pi_isOptimalUpTo
   rat x := isOptimalUpToPrec_const (rat_isOptimalUpTo x)

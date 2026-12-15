@@ -78,4 +78,18 @@ theorem isOptimalUpTo_of_forall_exists_abs_sub_le {E : Interval ℝ} {w : ℝ} (
     obtain ⟨y, hy, hty⟩ := h t ht
     exact ⟨y, hy, by linarith [(abs_le.mp hty).2]⟩
 
+/-- An interval that is optimal for `s` up to `ε` is optimal up to `ε + δ` for a set `t` that has a
+value within `δ` of each value of `s`. -/
+theorem IsOptimalUpTo.congr_of_forall_exists_abs_sub_le {E : Interval ℝ} {t : Set ℝ} {δ : ℝ}
+    (hE : E.IsOptimalUpTo s ε) (h : ∀ y ∈ s, ∃ z ∈ t, |y - z| ≤ δ) :
+    E.IsOptimalUpTo t (ε + δ) where
+  lb c hc := by
+    obtain ⟨y, hy, hyc⟩ := hE.lb (c := c - δ) (by convert hc using 2; ring)
+    obtain ⟨z, hz, hyz⟩ := h y hy
+    exact ⟨z, hz, by linarith [(abs_le.mp hyz).1]⟩
+  ub c hc := by
+    obtain ⟨y, hy, hcy⟩ := hE.ub (c := c + δ) (by convert hc using 2; ring)
+    obtain ⟨z, hz, hyz⟩ := h y hy
+    exact ⟨z, hz, by linarith [(abs_le.mp hyz).2]⟩
+
 end Inclusion.Interval

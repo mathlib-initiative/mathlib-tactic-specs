@@ -59,7 +59,7 @@ theorem exists_abs_sub_lt_of_mem_roundOut {J : Interval Dyadic} {w z : ℝ} (hw 
     exact ⟨u.toReal, toReal_ub_mem hw huJ, by grind [toReal_roundUp_lt_add u prec]⟩
   exact ⟨z, by grind, by simp⟩
 
-section Abs
+section Converse
 
 -- The local `grind` rules of Mathlib's `Interval/Basic.lean`.
 attribute [local grind unfold] WithBot.some WithTop.some
@@ -73,7 +73,21 @@ theorem exists_abs_eq_of_mem_abs {I : Interval Dyadic} {y : ℝ} (hy : y ∈ I.a
   revert hy
   fun_cases Interval.abs with grind [Interval.Ici, Dyadic.toReal_neg, Dyadic.toReal_zero]
 
-end Abs
+/-- The converse of `sub_mem`: every point of `I.sub J` is the difference of a point of `I` and a
+point of `J`, when both are nonempty. -/
+theorem exists_sub_eq_of_mem_sub {I J : Interval Dyadic} {x₀ y₀ z : ℝ} (hx₀ : x₀ ∈ I)
+    (hy₀ : y₀ ∈ J) (hz : z ∈ I.sub J) : ∃ x ∈ I, ∃ y ∈ J, x - y = z := by
+  by_cases hl : ∃ a : Dyadic, I.lb = a ∧ z + y₀ < a.toReal
+  · obtain ⟨a, ha, h⟩ := hl
+    exact ⟨a.toReal, toReal_lb_mem hx₀ ha, a.toReal - z,
+      by grind [Interval.sub, Dyadic.toReal_sub], by ring⟩
+  by_cases hu : ∃ b : Dyadic, I.ub = b ∧ b.toReal < z + y₀
+  · obtain ⟨b, hb, h⟩ := hu
+    exact ⟨b.toReal, toReal_ub_mem hx₀ hb, b.toReal - z,
+      by grind [Interval.sub, Dyadic.toReal_sub], by ring⟩
+  exact ⟨z + y₀, by grind, y₀, hy₀, by ring⟩
+
+end Converse
 
 theorem exists_abs_Icc_eq_Icc (l u : Dyadic) :
     ∃ a b : Dyadic, (Interval.Icc (l : WithBot Dyadic) (u : WithTop Dyadic)).abs =
