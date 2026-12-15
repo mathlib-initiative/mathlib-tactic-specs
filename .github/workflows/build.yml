@@ -16,9 +16,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A green scheduled run commits the pin it checked.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
-      # Moves the pin in this run only. The pin in the repository stays where it is.
+        with:
+          # Keeps the write token out of the files that Lean code run by the build can read.
+          persist-credentials: false
+      # Moves the pin in this run. The last step commits it if the run is a green scheduled one.
       - name: Pin Mathlib's master
         if: github.event_name == 'schedule' || inputs.master
         run: |
@@ -57,3 +63,15 @@ jobs:
         run: |
           lake lean scripts/SpecCoverage.lean 2>&1 |
             sed -E 's/^[^ ]+\.lean:[0-9]+:[0-9]+: warning: /::warning::/'
+      # A push with the run's own token starts no further run.
+      - name: Commit the pin to main
+        if: github.event_name == 'schedule'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet lake-manifest.json && exit 0
+          rev=$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "move the Mathlib pin to ${rev:0:10}" lake-manifest.json
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
